@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Cherry Cola + Hibiscus Tonic Brand Palette */
+  --cherry: #7C0116;
+  --cherry-light: #A81535;
+  --cherry-dark: #5E0111;
+  --cherry-glow: rgba(124, 1, 22, 0.35);
+
+  --hibiscus: #E0A4B0;
+  --hibiscus-light: #ECC0CB;
+  --hibiscus-dark: #C26A7F;
+  --hibiscus-glow: rgba(224, 164, 176, 0.15);
+
+  /* Backgrounds */
+  --bg-primary: #0A0608;
+  --bg-secondary: #120B0E;
+  --bg-tertiary: #1A0F13;
+  --bg-card: #1E1217;
+  --bg-card-hover: #231519;
+  --bg-border: #2D1820;
+  --bg-input: #170D10;
+
+  /* Text */
+  --text-primary: #F5E8EC;
+  --text-secondary: #C4A8B0;
+  --text-muted: #8A6570;
+  --text-faint: #5A404A;
+
+  /* Status */
+  --success: #2DD4A8;
+  --success-bg: rgba(45, 212, 168, 0.08);
+  --warning: #E0A430;
+  --warning-bg: rgba(224, 164, 48, 0.08);
+  --danger: #FF4D6D;
+  --danger-bg: rgba(255, 77, 109, 0.08);
+  --neutral-bg: rgba(224, 164, 176, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--bg-border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--cherry); }
+
+/* Selection */
+::selection { background: rgba(124, 1, 22, 0.3); color: var(--hibiscus-light); }
+
+/* Focus */
+*:focus-visible {
+  outline: 1.5px solid var(--cherry-light);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@layer components {
+  /* Cards */
+  .card {
+    @apply bg-bg-card border border-bg-border rounded-xl;
+  }
+  .card-hover {
+    @apply card transition-all duration-200 hover:border-cherry-800 hover:bg-bg-hover;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply bg-cherry-700 hover:bg-cherry-600 text-hibiscus-100 font-semibold
+           px-4 py-2 rounded-lg text-sm transition-all duration-200
+           border border-cherry-600 hover:border-cherry-500
+           shadow-cherry hover:shadow-glow;
+  }
+  .btn-secondary {
+    @apply bg-bg-card hover:bg-bg-hover text-text-secondary hover:text-text-primary
+           font-medium px-4 py-2 rounded-lg text-sm transition-all duration-200
+           border border-bg-border hover:border-cherry-800;
+  }
+  .btn-ghost {
+    @apply hover:bg-bg-hover text-text-muted hover:text-text-primary
+           font-medium px-3 py-1.5 rounded text-sm transition-all duration-200;
+  }
+
+  /* Inputs */
+  .input-base {
+    @apply w-full bg-bg-input border border-bg-border rounded-lg px-4 py-2.5
+           text-text-primary text-sm placeholder:text-text-faint
+           focus:outline-none focus:border-cherry-700 focus:ring-1 focus:ring-cherry-800
+           transition-all duration-200;
+  }
+
+  /* Badges */
+  .badge-buy {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-xs font-bold
+           bg-success/10 text-success border border-success/20;
+  }
+  .badge-sell {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-xs font-bold
+           bg-danger/10 text-danger border border-danger/20;
+  }
+  .badge-hold {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-xs font-bold
+           bg-warning/10 text-warning border border-warning/20;
+  }
+  .badge-cherry {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-xs font-semibold
+           bg-cherry-700/20 text-hibiscus border border-cherry-700/30;
+  }
+
+  /* Metrics */
+  .metric-card {
+    @apply card p-3;
+  }
+  .metric-label {
+    @apply text-xs text-text-muted uppercase tracking-wider mb-1;
+  }
+  .metric-value {
+    @apply text-base font-semibold text-text-primary;
+  }
+
+  /* Table */
+  .data-table {
+    @apply w-full text-sm;
+  }
+  .data-table th {
+    @apply text-left text-xs text-text-muted uppercase tracking-wider
+           py-2.5 px-3 border-b border-bg-border font-medium;
+  }
+  .data-table td {
+    @apply py-2.5 px-3 border-b border-bg-border/50 text-text-secondary;
+  }
+  .data-table tr:hover td {
+    @apply bg-bg-hover text-text-primary;
+  }
+
+  /* Section label */
+  .section-label {
+    @apply text-xs text-text-muted uppercase tracking-widest font-medium;
+  }
+
+  /* Glow text */
+  .text-cherry-glow {
+    color: var(--hibiscus);
+    text-shadow: 0 0 20px rgba(224, 164, 176, 0.4);
+  }
+
+  /* Shimmer skeleton */
+  .skeleton {
+    @apply rounded animate-pulse bg-bg-border;
+  }
+
+  /* Nav link */
+  .nav-link {
+    @apply text-text-muted hover:text-text-primary text-sm font-medium
+           transition-colors duration-150 px-3 py-1.5 rounded hover:bg-bg-hover;
+  }
+  .nav-link-active {
+    @apply text-hibiscus bg-cherry-700/10 border border-cherry-700/20;
+  }
+}
+
+/* Chart overrides */
+.recharts-tooltip-wrapper { z-index: 1000; }
+.recharts-default-tooltip {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--bg-border) !important;
+  border-radius: 8px !important;
+  color: var(--text-primary) !important;
+}
+
+/* Confidence ring animation */
+@keyframes ring-fill {
+  from { stroke-dashoffset: 283; }
+  to { stroke-dashoffset: var(--dash-offset); }
+}
+.confidence-ring circle.fill {
+  animation: ring-fill 1.2s ease-out forwards;
+}
+
+/* Number ticker */
+@keyframes countup {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.count-anim { animation: countup 0.4s ease-out; }
+
+/* Page transitions */
+.page-enter { animation: fadeIn 0.25s ease-out; }
+
+/* Grid lines for charts */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: var(--bg-border) !important;
+}
+.recharts-text { fill: var(--text-muted) !important; }
